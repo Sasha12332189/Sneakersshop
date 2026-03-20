@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sneaker Premium Store</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="main-site">
+        <section class="hero">
+            <div class="hero-content">
+                <h1>SNEAKER SHOP</h1>
+                <p>Style starts from your feet</p>
+                <button class="scroll-down" onclick="document.getElementById('catalog').scrollIntoView({behavior: 'smooth'})">Смотреть каталог</button>
+            </div>
+            <div class="cart-box-fixed" onclick="showCart()">
+                <span>Корзина: <span id="cart-count">0</span></span>
+            </div>
+        </section>
+
+        <div class="search-container">
+            <input type="text" id="product-search" placeholder="Поиск модели (например, Nike)..." oninput="filterProducts()">
+        </div>
+
+        <main>
+            <div id="catalog" class="product-grid"></div>
+        </main>
+
+        <footer>
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>SNEAKER SHOP</h3>
+                    <p>Лучшие модели от мировых брендов с доставкой до твоей двери.</p>
+                </div>
+            </div>
+            <div class="footer-bottom">&copy; 2026 Sneaker Premium Store.</div>
+        </footer>
+    </div>
+
+    <div id="checkout-page" style="display: none;">
+        <div class="checkout-container">
+            <button class="back-btn" onclick="closeCheckout()">← Вернуться в магазин</button>
+            <div class="checkout-flex">
+                <div class="checkout-form">
+                    <h2>Оформление заказа</h2>
+                    <form id="order-form" onsubmit="sendOrder(event)">
+                        <input type="text" placeholder="Ваше Имя" required>
+                        <input type="tel" placeholder="Номер телефона" required>
+                        <input type="text" placeholder="Адрес доставки" required>
+                        <div class="payment-methods">
+                            <label><input type="radio" name="pay" checked> Карта</label>
+                            <label><input type="radio" name="pay"> Наличные</label>
+                        </div>
+                        <button type="submit" class="buy-final">Подтвердить заказ</button>
+                    </form>
+                </div>
+                <div class="checkout-summary">
+                    <h3>Ваш заказ</h3>
+                    <div id="checkout-items"></div>
+                    <hr>
+                    <div id="checkout-total">Итого: 0$</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="modal-overlay" class="overlay">
+        <div class="modal">
+            <h2>Добавить в корзину?</h2>
+            <p id="modal-text"></p>
+            <div class="size-selector">
+                <label>Размер (US):</label>
+                <select id="size-select">
+                    <option value="8">8</option>
+                    <option value="9">9</option>
+                    <option value="10" selected>10</option>
+                    <option value="11">11</option>
+                </select>
+            </div>
+            <button class="close-btn" onclick="closeModal('modal-overlay')">Отмена</button>
+            <button class="buy-final" onclick="confirmOrder()">В корзину</button>
+        </div>
+    </div>
+
+    <div id="cart-modal" class="overlay">
+        <div class="modal cart-modal-wide">
+            <h2>Корзина</h2>
+            <div id="cart-items-list" class="cart-cards-container"></div>
+            <div id="total-price">Итого: 0$</div>
+            <button class="close-btn" onclick="closeModal('cart-modal')">Закрыть</button>
+            <button class="buy-final" onclick="goToCheckout()">Оформить заказ</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
